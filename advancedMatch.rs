@@ -17,6 +17,14 @@ fn main() {
     match flat {
         Discount::Flat(2) => println!("Flat 2"),
         Discount::Flat(amount) => println!("Flat discount of : {:?}", amount),
-        _ => (),//ignore Parcent(i32),
+        _ => (), //ignore Parcent(i32),
+    };
+    let concert = Ticket {
+        event: String::from("concert"),
+        price: 60,
+    };
+    match concert {
+        Ticket { event, price: 60 } => println!("event: {:?}", event),
+        Ticket { price, .. } => println!("Price: {:?}", price),
     };
 }
